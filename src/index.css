@@ -1,0 +1,178 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background: #080d18;
+  color: #e2e8f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  min-width: 320px;
+  background: #080d18;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #080d18;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(37, 99, 235, .35);
+  color: white;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 20px;
+}
+
+/* Dark application surfaces */
+[class~="bg-slate-50"] {
+  background-color: #080d18 !important;
+}
+
+[class~="bg-white"] {
+  background-color: #111c2d !important;
+}
+
+[class~="border-slate-200"] {
+  border-color: #263449 !important;
+}
+
+[class~="border-slate-300"] {
+  border-color: #334155 !important;
+}
+
+[class~="text-slate-900"] {
+  color: #f1f5f9 !important;
+}
+
+[class~="text-slate-800"] {
+  color: #e2e8f0 !important;
+}
+
+[class~="text-slate-700"] {
+  color: #cbd5e1 !important;
+}
+
+[class~="text-slate-600"] {
+  color: #a5b4c8 !important;
+}
+
+[class~="text-slate-500"] {
+  color: #94a3b8 !important;
+}
+
+[class~="text-slate-400"] {
+  color: #94a3b8 !important;
+}
+
+[class~="bg-blue-50"] {
+  background-color: rgba(37, 99, 235, .12) !important;
+}
+
+[class~="bg-blue-50/50"] {
+  background-color: rgba(37, 99, 235, .10) !important;
+}
+
+[class~="hover:bg-slate-50"]:hover {
+  background-color: #1b2940 !important;
+}
+
+[class~="hover:bg-slate-100"]:hover {
+  background-color: #1b2940 !important;
+}
+
+[class~="hover:bg-white"]:hover {
+  background-color: #1b2940 !important;
+}
+
+input, textarea, select {
+  color: #e2e8f0;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #64748b;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline-color: #3b82f6;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.app-topbar {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+}
+
+.sidebar-link {
+  min-height: 46px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    width: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-topbar {
+    height: 70px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .app-sidebar {
+    min-height: 100vh;
+  }
+}

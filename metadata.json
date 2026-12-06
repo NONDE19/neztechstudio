@@ -1,0 +1,6 @@
+{
+  "name": "ReelForge",
+  "description": "SKU-accurate AI product ad reel studio with Gemini storyboard planning, TTS voiceover, job queue orchestration, and browser video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
