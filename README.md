@@ -46,6 +46,12 @@ By default, render job records are stored in `data/reelforge.sqlite` and creativ
 
 The SQLite database, sessions, and rate limits are designed for a **single server process on one host**. Do not run multiple replicas against the same SQLite file. Sessions and rate-limit counters reset when the process restarts.
 
+### Free Render deployment
+
+The root `render.yaml` defines a free Docker web service using this repository's Dockerfile, including FFmpeg/FFprobe. In Render, create a Blueprint from this repository's `main` branch and enter `AUTH_PASSWORD` and the API keys in the dashboard when prompted. Set a unique `AUTH_PASSWORD` of at least 16 characters. Gemini powers the Product Studio's AI features; Agnes is needed for provider-generated video features.
+
+Render's free web services sleep after 15 minutes without traffic and have ephemeral storage. SQLite data, uploaded references, and generated jobs/files can be lost when the service sleeps, restarts, or redeploys. This free deployment is suitable for trying the app, not durable production use. Render supplies `RENDER_EXTERNAL_URL`, which the app uses for public image-reference URLs when `APP_URL` is unset.
+
 Build and run with Docker:
 
 ```powershell

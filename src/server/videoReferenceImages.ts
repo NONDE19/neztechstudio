@@ -39,7 +39,8 @@ function badRequest(message: string): Error & { statusCode: number } {
 }
 
 function publicAppOrigin(): string {
-  const configuredUrl = process.env.APP_URL?.trim();
+  const configuredUrl =
+    process.env.APP_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim();
   if (!configuredUrl) {
     throw badRequest(
       "Set APP_URL to your public HTTPS app URL before using image references."

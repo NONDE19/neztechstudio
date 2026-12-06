@@ -8,10 +8,12 @@ test("stores an unguessable image URL for Agnes and serves the uploaded bytes", 
   const directory = await mkdtemp(path.join(os.tmpdir(), "reelforge-reference-"));
   const originalDirectory = process.env.CREATIVE_JOBS_DIR;
   const originalAppUrl = process.env.APP_URL;
+  const originalRenderExternalUrl = process.env.RENDER_EXTERNAL_URL;
 
   try {
     process.env.CREATIVE_JOBS_DIR = directory;
-    process.env.APP_URL = "https://studio.example.com";
+    delete process.env.APP_URL;
+    process.env.RENDER_EXTERNAL_URL = "https://studio.example.com";
     const {
       createVideoReferenceImageUrl,
       getVideoReferenceImage,
@@ -31,6 +33,11 @@ test("stores an unguessable image URL for Agnes and serves the uploaded bytes", 
     else process.env.CREATIVE_JOBS_DIR = originalDirectory;
     if (originalAppUrl === undefined) delete process.env.APP_URL;
     else process.env.APP_URL = originalAppUrl;
+    if (originalRenderExternalUrl === undefined) {
+      delete process.env.RENDER_EXTERNAL_URL;
+    } else {
+      process.env.RENDER_EXTERNAL_URL = originalRenderExternalUrl;
+    }
     await rm(directory, { recursive: true, force: true });
   }
 });
